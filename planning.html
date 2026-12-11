@@ -284,6 +284,11 @@ textarea{width:100%; font:inherit; font-size:12px; border:1px solid var(--line);
   </div>
   <div class="tlbar" id="tlbar"></div>
   <div class="rangebar" id="rangebar"></div>
+  <div class="tlbar">
+  <a class="chip" href="./outils-agence.html" style="text-decoration:none">
+    ← Retour aux outils d’agence
+  </a>
+</div>
 </header>
 <div class="wrap">
   <div class="banner" id="banner"></div>
@@ -323,7 +328,7 @@ textarea{width:100%; font:inherit; font-size:12px; border:1px solid var(--line);
   <p class="mut">Les données sont synchronisées automatiquement avec l'équipe (serveur en ligne) et gardées aussi en local sur cet appareil, au cas où vous seriez hors connexion. Utilisez Export pour une sauvegarde de secours.</p>
 </div></div>
 <div id="toast"></div>
-<div id="verBadge">v0.1.04</div>
+<div id="verBadge">v0.1.05</div>
 <script>
 "use strict";
 const STATUTS=[
@@ -507,7 +512,7 @@ function render(){
   setManifest();updateSnow();
   document.title=viewMode?"Planning (lecture seule)":S.titre||"Planning";
   const t=curTheme(),btn=$("themeBtn");btn.textContent=t==="dark"?"🎄":t==="christmas"?"☀️":"🌙";btn.title=t==="dark"?"Passer en mode Noël 🎄":t==="christmas"?"Passer en mode clair":"Passer en mode sombre (couleurs LGM)";
-  elTitle.innerHTML=esc(S.titre||"Planning")+(viewMode?'':' <button class="edit-title" id="editTitle" title="Modifier le nom">✏️</button>')+'<span class="ver">v0.1.04</span>';
+  elTitle.innerHTML=esc(S.titre||"Planning")+(viewMode?'':' <button class="edit-title" id="editTitle" title="Modifier le nom">✏️</button>')+'<span class="ver">v0.1.05</span>';
   if(viewMode)saveInfo.innerHTML='<span class="chip ro">📖 Lecture seule</span>';
   else if(S.lastSaved){const d=new Date(S.lastSaved);saveInfo.innerHTML='<span class="chip">💾 '+d.toLocaleDateString("fr-FR")+' '+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</span>';}
   else saveInfo.innerHTML=S.membres.length?'':'<span class="chip ro">Commencez : ajoutez vos membres</span>';
