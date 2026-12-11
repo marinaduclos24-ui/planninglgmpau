@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outils d’agence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF4400'/%3E%3Cpath d='M8 9h16v15H8zM8 14h16M12 6v6m8-6v6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;font:16px system-ui,sans-serif;color:#342a38;background:#f6f6f6}body{margin:0}header{background:linear-gradient(90deg,#ff4400,#b650fe);color:white;padding:14px 20px;border-bottom:2px solid white}h1{margin:0;font-size:21px;text-shadow:0 1px 2px #342a38}main{width:min(900px,calc(100% - 32px));margin:32px auto}h2{margin:0 0 14px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.tool{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid #e3d2ce;border-radius:12px;background:white;color:inherit;text-decoration:none}.tool[href]:hover,.tool[href]:focus-visible{background:#fff0ea;border-color:#ff4400}.tool strong{font-size:18px}.tool span{font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Outils d’agence</h1></header>
+<main><h2>Choisir un outil</h2><nav aria-label="Outils de l’agence" id="tools"></nav></main>
+<script>
+// Publier les deux nouveaux fichiers côte à côte, sans modifier le planning d’origine.
+const PLANNING_URL = 'https://marinaduclos24-ui.github.io/planninglgmpau/planning.html';
+const RESERVATIONS_URL = './reservation-salles.html';
+function httpsLink(value){try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&!url.searchParams.has('d')&&!url.hash.includes('copie=')?url.href:null;}catch{return null;}}
+for(const [title,value,description] of [
+ ['Planning d’équipe',PLANNING_URL,'Ouvrir le planning d’origine dans un nouvel onglet'],
+ ['Réservation de salles',RESERVATIONS_URL,'Consulter les disponibilités et réserver une salle']
+]){
+ const href=value===RESERVATIONS_URL?RESERVATIONS_URL:httpsLink(value), item=document.createElement(href?'a':'div');
+ item.className='tool';
+ if(href){item.href=href;if(title==='Planning d’équipe'){item.target='_blank';item.rel='noopener noreferrer';}}
+ const label=document.createElement('strong'),detail=document.createElement('span');
+ label.textContent=title;detail.textContent=href?description:'Lien à configurer';item.append(label,detail);document.querySelector('#tools').append(item);
+}
+</script>
+</body>
+</html>
