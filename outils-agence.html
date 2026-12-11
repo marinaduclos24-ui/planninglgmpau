@@ -7,12 +7,37 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FF4400'/%3E%3Cpath d='M8 9h16v15H8zM8 14h16M12 6v6m8-6v6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;font:16px system-ui,sans-serif;color:#342a38;background:#f6f6f6}body{margin:0}header{background:linear-gradient(90deg,#ff4400,#b650fe);color:white;padding:14px 20px;border-bottom:2px solid white}h1{margin:0;font-size:21px;text-shadow:0 1px 2px #342a38}main{width:min(900px,calc(100% - 32px));margin:32px auto}h2{margin:0 0 14px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.tool{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid #e3d2ce;border-radius:12px;background:white;color:inherit;text-decoration:none}.tool[href]:hover,.tool[href]:focus-visible{background:#fff0ea;border-color:#ff4400}.tool strong{font-size:18px}.tool span{font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.theme-control{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff8c;border-radius:8px;color:inherit;font:inherit;background:#ffffff29;cursor:pointer}.theme-control:hover{background:#ffffff43}.theme-control:active{transform:scale(.96)}.theme-control:focus-visible{outline:2px solid white;outline-offset:2px}
+:root[data-theme='dark']{color-scheme:dark;--ink:#f0eef7;--surface:#16141f;--edge:#403752;--accent:#c77dff;--hover:#2a1c3a;--muted:#b7aed0;--header:linear-gradient(90deg,#131019,#221239 55%,#3b1a63);--header-edge:#c77dff;--canvas:linear-gradient(160deg,#17101f,#0b0a10 34%,#0b0a10 66%,#150f24)}
+:root[data-theme='christmas']{--ink:#2f4a2e;--surface:#fffdf6;--edge:#dcc9a8;--accent:#b3222c;--hover:#fbe3ac;--muted:#50644a;--header:linear-gradient(90deg,#0e3d20,#175c33 55%,#8e2c2f);--header-edge:#f3e2b3;--canvas:linear-gradient(160deg,#fbeecb,#f7f1e5 34%,#f7f1e5 66%,#d8ecd9)}
+:root:is([data-theme='dark'],[data-theme='christmas']){color:var(--ink);background:var(--canvas) fixed}:root:is([data-theme='dark'],[data-theme='christmas']) header{background:var(--header);border-color:var(--header-edge)}:root:is([data-theme='dark'],[data-theme='christmas']) .tool{background:var(--surface);border-color:var(--edge)}:root:is([data-theme='dark'],[data-theme='christmas']) .tool span{color:var(--muted)}:root:is([data-theme='dark'],[data-theme='christmas']) .tool[href]:is(:hover,:focus-visible){background:var(--hover);border-color:var(--accent);outline-color:var(--accent)}
 </style>
+<script>
+const themeKey='planning-equipe-theme';
+function readTheme(){
+ try{const value=localStorage.getItem(themeKey);if(['light','dark','christmas'].includes(value))return value;}catch{}
+ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+document.documentElement.dataset.theme=readTheme();
+</script>
 </head>
 <body>
-<header><h1>Outils d’agence</h1></header>
+<header><h1>Outils d’agence</h1><button type="button" id="theme" class="theme-control" aria-label="Passer au thème sombre" title="Passer au thème sombre"><span aria-hidden="true">🌙</span></button></header>
 <main><h2>Choisir un outil</h2><nav aria-label="Outils de l’agence" id="tools"></nav></main>
 <script>
+const themeButton=document.getElementById('theme');
+const themeCycle={light:['dark','🌙','Passer au thème sombre'],dark:['christmas','🎄','Passer au thème Noël'],christmas:['light','☀️','Passer au thème clair']};
+function applyTheme(value){
+ document.documentElement.dataset.theme=value;
+ const [,icon,label]=themeCycle[value];
+ themeButton.firstElementChild.textContent=icon;
+ themeButton.title=label;
+ themeButton.setAttribute('aria-label',label);
+}
+applyTheme(readTheme());
+themeButton.addEventListener('click',()=>{const [next]=themeCycle[document.documentElement.dataset.theme];applyTheme(next);try{localStorage.setItem(themeKey,next);}catch{}});
+window.addEventListener('pageshow',()=>applyTheme(readTheme()));
+window.addEventListener('storage',e=>{if(e.key===themeKey||e.key===null)applyTheme(readTheme());});
 // Publier les deux nouveaux fichiers côte à côte, sans modifier le planning d’origine.
 const PLANNING_URL = 'https://marinaduclos24-ui.github.io/planninglgmpau/planning.html';
 const RESERVATIONS_URL = './reservation-salles.html';
